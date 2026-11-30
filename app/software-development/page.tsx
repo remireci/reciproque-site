@@ -349,22 +349,6 @@ export default function SoftwareDevelopmentPage() {
                   scores and observations, collaborate in real time and generate
                   assessment reports.
                 </p>
-                <div className="mt-7 rounded-xl border border-teal-900/70 bg-teal-950/30 p-5">
-                  <p className="text-sm font-semibold text-zinc-100">
-                    Interested in seeing Breeze in action?
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                    Breeze isn&apos;t publicly accessible. Get in touch to
-                    discuss a demonstration or possible trial access for your
-                    organisation.
-                  </p>
-                  <a
-                    href="#contact"
-                    className="mt-3 inline-flex text-sm font-semibold text-teal-300 hover:text-teal-200"
-                  >
-                    Ask about Breeze →
-                  </a>
-                </div>
               </div>
 
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7">
@@ -387,15 +371,29 @@ export default function SoftwareDevelopmentPage() {
                 process.env.NODE_ENV !== "production") && (
                 <div className="md:col-span-2">
                   <ProjectMedia
-                    kind={projectMedia.breeze.kind}
-                    src={projectMedia.breeze.src}
-                    // poster={projectMedia.breeze.poster}
-                    alt="Breeze demonstration: practical assessment, evaluator and participant workflows"
-                    caption="Breeze: observing practical skills, coordinating assessments and preparing reports."
-                    language="en"
+                    {...projectMedia.breeze}
+                    alt="Breeze real-time practical assessment platform"
+                    caption="Breeze: a real-time practical assessment platform designed and developed by Reciproque."
+                    language="fr"
                   />
                 </div>
               )}
+              <div className="mt-7 rounded-xl border border-teal-900/70 bg-teal-950/30 p-5">
+                <p className="text-sm font-semibold text-zinc-100">
+                  Interested in seeing Breeze in action?
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  Breeze isn&apos;t publicly accessible. Get in touch to discuss
+                  a demonstration or possible trial access for your
+                  organisation.
+                </p>
+                <a
+                  href="#contact"
+                  className="mt-3 inline-flex text-sm font-semibold text-teal-300 hover:text-teal-200"
+                >
+                  Ask about Breeze →
+                </a>
+              </div>
             </article>
 
             {/* ARTNOWDATABASE */}
@@ -446,14 +444,13 @@ export default function SoftwareDevelopmentPage() {
                 </p>
               </div>
               {(projectMedia.artNow.src ||
+                projectMedia.artNow.slides?.length ||
                 process.env.NODE_ENV !== "production") && (
                 <div className="md:col-span-2">
                   <ProjectMedia
-                    // poster={projectMedia.artNow.poster}
-                    kind={projectMedia.artNow.kind}
-                    src={projectMedia.artNow.src}
-                    alt="ArtNowDatabase interactive European exhibition map"
-                    caption="ArtNowDatabase: the exhibition map produced from automatically collected and organised data."
+                    {...projectMedia.artNow}
+                    alt="Art Now Database exhibition discovery platform"
+                    caption="Art Now Database: an interactive exhibition discovery platform with embeddable map experiences for partners."
                     language="en"
                   />
                 </div>

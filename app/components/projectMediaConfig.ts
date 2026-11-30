@@ -12,10 +12,16 @@
  * If src is absent, only local development shows a placement guide;
  * the production site displays no empty media box.
  */
+export type MediaSlide = {
+  src: string;
+  alt: string;
+};
+
 export type MediaSettings = {
   kind: "video" | "image";
   src?: string;
   poster?: string;
+  slides?: MediaSlide[];
 };
 
 export const projectMedia: {
@@ -26,8 +32,30 @@ export const projectMedia: {
     kind: "video",
     src: "/projects/reciproque_promo_breeze.mp4",
   },
+
   artNow: {
     kind: "image",
-    src: "/projects/artnow-map.webp",
+    slides: [
+      {
+        src: "/projects/artnow-home.webp",
+        alt: "Home page of the Art Now Database exhibition discovery platform",
+      },
+      {
+        src: "/projects/artnow-map.webp",
+        alt: "Interactive exhibition map covering European cities",
+      },
+      {
+        src: "/projects/artnow-exhibitions.webp",
+        alt: "Current art exhibitions in a selected city",
+      },
+      {
+        src: "/projects/artnow-location.webp",
+        alt: "Art exhibition and venue details",
+      },
+      {
+        src: "/projects/artnow-embed.webp",
+        alt: "Art Now interactive exhibition map embedded in a hotel website",
+      },
+    ],
   },
 };

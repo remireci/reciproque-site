@@ -356,22 +356,6 @@ export default function SoftwareDevelopmentPage() {
                   réel, enregistrent leurs appréciations et produisent des
                   rapports à partir des résultats.
                 </p>
-                <div className="mt-7 rounded-xl border border-teal-900/70 bg-teal-950/30 p-5">
-                  <p className="text-sm font-semibold text-zinc-100">
-                    Vous souhaitez découvrir Breeze ?
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                    Breeze n&apos;est pas accessible publiquement. Contactez-moi
-                    pour discuter d&apos;une démonstration ou d&apos;un éventuel
-                    accès d&apos;essai pour votre organisation.
-                  </p>
-                  <a
-                    href="#contact"
-                    className="mt-3 inline-flex text-sm font-semibold text-teal-300 hover:text-teal-200"
-                  >
-                    Parlons de Breeze →
-                  </a>
-                </div>
               </div>
 
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7">
@@ -394,15 +378,29 @@ export default function SoftwareDevelopmentPage() {
                 process.env.NODE_ENV !== "production") && (
                 <div className="md:col-span-2">
                   <ProjectMedia
-                    kind={projectMedia.breeze.kind}
-                    src={projectMedia.breeze.src}
-                    // poster={projectMedia.breeze.poster}
-                    alt="Démonstration de Breeze : évaluations pratiques, parcours évaluateur et participant"
-                    caption="Breeze : observer les compétences pratiques, coordonner les évaluations et produire des rapports."
+                    {...projectMedia.breeze}
+                    alt="Breeze real-time practical assessment platform"
+                    caption="Breeze: a real-time practical assessment platform designed and developed by Reciproque."
                     language="fr"
                   />
                 </div>
               )}
+              <div className="mt-7 rounded-xl border border-teal-900/70 bg-teal-950/30 p-5">
+                <p className="text-sm font-semibold text-zinc-100">
+                  Vous souhaitez découvrir Breeze ?
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  Breeze n&apos;est pas accessible publiquement. Contactez-moi
+                  pour discuter d&apos;une démonstration ou d&apos;un éventuel
+                  accès d&apos;essai pour votre organisation.
+                </p>
+                <a
+                  href="#contact"
+                  className="mt-3 inline-flex text-sm font-semibold text-teal-300 hover:text-teal-200"
+                >
+                  Parlons de Breeze →
+                </a>
+              </div>
             </article>
 
             {/* ARTNOWDATABASE */}
@@ -456,14 +454,13 @@ export default function SoftwareDevelopmentPage() {
                 </p>
               </div>
               {(projectMedia.artNow.src ||
+                projectMedia.artNow.slides?.length ||
                 process.env.NODE_ENV !== "production") && (
                 <div className="md:col-span-2">
                   <ProjectMedia
-                    // poster={projectMedia.artNow.poster}
-                    kind={projectMedia.artNow.kind}
-                    src={projectMedia.artNow.src}
-                    alt="Carte interactive des expositions européennes d’ArtNowDatabase"
-                    caption="ArtNowDatabase : une carte alimentée par des données collectées et organisées automatiquement."
+                    {...projectMedia.artNow}
+                    alt="Art Now Database exhibition discovery platform"
+                    caption="Art Now Database: an interactive exhibition discovery platform with embeddable map experiences for partners."
                     language="fr"
                   />
                 </div>
