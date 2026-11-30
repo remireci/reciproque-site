@@ -156,6 +156,176 @@ export default function SoftwareDevelopmentPage() {
           </div>
         </section>
 
+        {/* PROJECTS — placed immediately after the introduction */}
+        <section
+          id="projects"
+          className="mx-auto max-w-6xl scroll-mt-8 px-6 py-12 md:py-16"
+        >
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-400">
+            Quelques réalisations
+          </p>
+
+          <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+            Des applications qui répondent à des besoins concrets.
+          </h2>
+
+          <p className="mt-4 max-w-2xl leading-relaxed text-zinc-400">
+            Deux exemples de solutions qui facilitent le travail des
+            utilisateurs et automatisent des processus complexes.
+          </p>
+
+          <div className="mt-9 space-y-14">
+            {/* BREEZE */}
+            <article className="border-t border-zinc-800 pt-8">
+              <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
+                <div>
+                  <span className="text-xs font-mono uppercase tracking-wider text-teal-400">
+                    Application web
+                  </span>
+
+                  <h3 className="mt-3 text-2xl font-bold">Breeze</h3>
+
+                  <p className="mt-5 leading-relaxed text-zinc-300">
+                    Une plateforme d’évaluation développée pour{" "}
+                    <a
+                      href="https://www.tomorrowneverknows.be/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-teal-300 hover:underline"
+                    >
+                      Tomorrow Never Knows
+                    </a>
+                    , notamment utilisée pour des évaluations pratiques de
+                    mécaniciens chez Volvo Cars Belgium.
+                  </p>
+
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                    La plateforme accompagne l’observation des compétences en
+                    situation pratique : les évaluateurs collaborent en temps
+                    réel, enregistrent leurs appréciations et produisent des
+                    rapports à partir des résultats.
+                  </p>
+
+                  <div className="mt-6 border-l-2 border-teal-500/60 pl-4">
+                    <p className="text-sm font-semibold text-zinc-100">
+                      Vous souhaitez découvrir Breeze ?
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                      Breeze n&apos;est pas accessible publiquement.
+                      Contactez-moi pour discuter d&apos;une démonstration ou
+                      d&apos;un éventuel accès d&apos;essai pour votre
+                      organisation.
+                    </p>
+                    <a
+                      href="#contact"
+                      className="mt-3 inline-flex text-sm font-semibold text-teal-300 hover:text-teal-200"
+                    >
+                      Parlons de Breeze →
+                    </a>
+                  </div>
+                </div>
+
+                {(projectMedia.breeze.src ||
+                  process.env.NODE_ENV !== "production") && (
+                  <div className="min-w-0 [&_figure]:mt-0 [&_figure]:max-w-none">
+                    <ProjectMedia
+                      {...projectMedia.breeze}
+                      alt="Breeze, plateforme d’évaluation pratique en temps réel"
+                      caption="Breeze : une plateforme d’évaluation pratique en temps réel, conçue et développée par Reciproque."
+                      language="fr"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-7 rounded-xl border border-zinc-800 bg-zinc-900/30 p-5 md:p-6">
+                <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                  Ce que permet la plateforme
+                </p>
+
+                <ul className="grid gap-x-10 gap-y-3 text-sm leading-relaxed text-zinc-300 sm:grid-cols-2">
+                  <li>Évaluer des compétences lors d’épreuves pratiques</li>
+                  <li>Faire collaborer plusieurs utilisateurs en temps réel</li>
+                  <li>Centraliser les scores et les observations</li>
+                  <li>Générer des rapports d’évaluation</li>
+                </ul>
+
+                <p className="mt-5 text-xs font-mono leading-relaxed text-zinc-500">
+                  TypeScript · Next.js · GraphQL · Ably · Sanity
+                </p>
+              </div>
+            </article>
+
+            {/* ART NOW DATABASE */}
+            <article className="border-t border-zinc-800 pt-8">
+              <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
+                <div>
+                  <span className="text-xs font-mono uppercase tracking-wider text-teal-400">
+                    Plateforme de données et automatisation
+                  </span>
+
+                  <h3 className="mt-3 text-2xl font-bold">ArtNowDatabase</h3>
+
+                  <p className="mt-5 leading-relaxed text-zinc-300">
+                    Une plateforme indépendante qui rassemble des informations
+                    sur les expositions d’art en Europe et les présente sur une
+                    carte interactive.
+                  </p>
+
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                    Derrière la carte, des outils automatisés collectent,
+                    extraient, contrôlent et organisent les informations
+                    provenant de centaines de sites web. Ils réduisent le
+                    travail manuel nécessaire à la recherche et à la mise à jour
+                    des expositions.
+                  </p>
+
+                  <a
+                    href="https://artnowdatabase.eu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex text-sm font-semibold text-teal-300 hover:text-teal-200"
+                  >
+                    Visiter ArtNowDatabase ↗
+                  </a>
+                </div>
+
+                {(projectMedia.artNow.src ||
+                  projectMedia.artNow.slides?.length ||
+                  process.env.NODE_ENV !== "production") && (
+                  <div className="min-w-0 [&_figure]:mt-0 [&_figure]:max-w-none">
+                    <ProjectMedia
+                      {...projectMedia.artNow}
+                      alt="Art Now Database, plateforme de découverte d’expositions"
+                      caption="Art Now Database : une plateforme de découverte d’expositions et une carte interactive intégrable aux sites de partenaires."
+                      language="fr"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-7 rounded-xl border border-zinc-800 bg-zinc-900/30 p-5 md:p-6">
+                <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                  Ce que permet la plateforme
+                </p>
+
+                <ul className="grid gap-x-10 gap-y-3 text-sm leading-relaxed text-zinc-300 sm:grid-cols-2">
+                  <li>
+                    Collecter des informations auprès de nombreuses sources
+                  </li>
+                  <li>Extraire et contrôler les données automatiquement</li>
+                  <li>Organiser les expositions par lieu et par date</li>
+                  <li>Présenter les résultats sur une carte interactive</li>
+                </ul>
+
+                <p className="mt-5 text-xs font-mono leading-relaxed text-zinc-500">
+                  Python · Crawl4AI · Local LLMs · MongoDB · Next.js
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
         {/* PROBLEMS */}
         <section className="border-y border-zinc-800 bg-zinc-900/40">
           <div className="max-w-6xl mx-auto px-6 py-14 md:py-18">
@@ -305,167 +475,6 @@ export default function SoftwareDevelopmentPage() {
                 </a>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* PROJECTS */}
-        <section
-          id="projects"
-          className="max-w-6xl mx-auto px-6 py-16 md:py-24 scroll-mt-8"
-        >
-          <p className="text-sm uppercase tracking-widest font-semibold text-teal-400 mb-3">
-            Quelques réalisations
-          </p>
-
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-            Des applications qui répondent à des besoins concrets.
-          </h2>
-
-          <p className="mt-4 max-w-2xl text-zinc-400 leading-relaxed">
-            Deux exemples de solutions qui facilitent le travail des
-            utilisateurs et automatisent des processus complexes.
-          </p>
-
-          <div className="mt-12 space-y-12">
-            {/* BREEZE */}
-            <article className="border-t border-zinc-800 pt-10 grid md:grid-cols-2 gap-8 md:gap-12">
-              <div>
-                <span className="text-xs font-mono uppercase tracking-wider text-teal-400">
-                  Application web
-                </span>
-
-                <h3 className="mt-3 text-2xl font-bold">Breeze</h3>
-
-                <p className="mt-5 text-zinc-300 leading-relaxed">
-                  Une plateforme d’évaluation développée pour{" "}
-                  <a
-                    href="https://www.tomorrowneverknows.be/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-teal-300 hover:underline"
-                  >
-                    Tomorrow Never Knows
-                  </a>
-                  , notamment utilisée pour des évaluations pratiques de
-                  mécaniciens chez Volvo Cars Belgium.
-                </p>
-
-                <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-                  La plateforme accompagne l’observation des compétences en
-                  situation pratique : les évaluateurs collaborent en temps
-                  réel, enregistrent leurs appréciations et produisent des
-                  rapports à partir des résultats.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7">
-                <p className="text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-5">
-                  Ce que permet la plateforme
-                </p>
-
-                <ul className="space-y-4 text-sm text-zinc-300">
-                  <li>Évaluer des compétences lors d’épreuves pratiques</li>
-                  <li>Faire collaborer plusieurs utilisateurs en temps réel</li>
-                  <li>Centraliser les scores et les observations</li>
-                  <li>Générer des rapports d’évaluation</li>
-                </ul>
-
-                <p className="mt-7 text-xs font-mono text-zinc-500 leading-relaxed">
-                  TypeScript · Next.js · GraphQL · Ably · Sanity
-                </p>
-              </div>
-              {(projectMedia.breeze.src ||
-                process.env.NODE_ENV !== "production") && (
-                <div className="md:col-span-2">
-                  <ProjectMedia
-                    {...projectMedia.breeze}
-                    alt="Breeze real-time practical assessment platform"
-                    caption="Breeze: a real-time practical assessment platform designed and developed by Reciproque."
-                    language="fr"
-                  />
-                </div>
-              )}
-              <div className="mt-7 rounded-xl border border-teal-900/70 bg-teal-950/30 p-5">
-                <p className="text-sm font-semibold text-zinc-100">
-                  Vous souhaitez découvrir Breeze ?
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                  Breeze n&apos;est pas accessible publiquement. Contactez-moi
-                  pour discuter d&apos;une démonstration ou d&apos;un éventuel
-                  accès d&apos;essai pour votre organisation.
-                </p>
-                <a
-                  href="#contact"
-                  className="mt-3 inline-flex text-sm font-semibold text-teal-300 hover:text-teal-200"
-                >
-                  Parlons de Breeze →
-                </a>
-              </div>
-            </article>
-
-            {/* ARTNOWDATABASE */}
-            <article className="border-t border-zinc-800 pt-10 grid md:grid-cols-2 gap-8 md:gap-12">
-              <div>
-                <span className="text-xs font-mono uppercase tracking-wider text-teal-400">
-                  Plateforme de données et automatisation
-                </span>
-
-                <h3 className="mt-3 text-2xl font-bold">ArtNowDatabase</h3>
-
-                <p className="mt-5 text-zinc-300 leading-relaxed">
-                  Une plateforme indépendante qui rassemble des informations sur
-                  les expositions d’art en Europe et les présente sur une carte
-                  interactive.
-                </p>
-
-                <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-                  Derrière la carte, des outils automatisés collectent,
-                  extraient, contrôlent et organisent les informations provenant
-                  de centaines de sites web. Ils réduisent le travail manuel
-                  nécessaire à la recherche et à la mise à jour des expositions.
-                </p>
-
-                <a
-                  href="https://artnowdatabase.eu/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex text-sm font-semibold text-teal-300 hover:text-teal-200"
-                >
-                  Visiter ArtNowDatabase ↗
-                </a>
-              </div>
-
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7">
-                <p className="text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-5">
-                  Ce que permet la plateforme
-                </p>
-
-                <ul className="space-y-4 text-sm text-zinc-300">
-                  <li>
-                    Collecter des informations auprès de nombreuses sources
-                  </li>
-                  <li>Extraire et contrôler les données automatiquement</li>
-                  <li>Organiser les expositions par lieu et par date</li>
-                  <li>Présenter les résultats sur une carte interactive</li>
-                </ul>
-
-                <p className="mt-7 text-xs font-mono text-zinc-500 leading-relaxed">
-                  Python · Crawl4AI · Local LLMs · MongoDB · Next.js
-                </p>
-              </div>
-              {(projectMedia.artNow.src ||
-                projectMedia.artNow.slides?.length ||
-                process.env.NODE_ENV !== "production") && (
-                <div className="md:col-span-2">
-                  <ProjectMedia
-                    {...projectMedia.artNow}
-                    alt="Art Now Database exhibition discovery platform"
-                    caption="Art Now Database: an interactive exhibition discovery platform with embeddable map experiences for partners."
-                    language="fr"
-                  />
-                </div>
-              )}
-            </article>
           </div>
         </section>
 
