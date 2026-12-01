@@ -81,6 +81,11 @@ export default function RootLayout({
             __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
           }}
         />
+        <script
+          defer
+          src="https://umami-loopbaantest-bitter-flower-1931.fly.dev/script.js"
+          data-website-id="3579e911-e4ce-4c09-bac1-a6331c1e8876"
+        ></script>
       </body>
     </html>
   );
